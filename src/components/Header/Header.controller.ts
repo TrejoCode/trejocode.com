@@ -11,11 +11,9 @@ export const useHeaderController = () => {
   /**
    * @description Escuchar todos los cambios del window "width", previene mostrar el menú al ajustar la ventana
    */
-  useEffect(() => {
-    if (width && width > 768) {
-      setIsMenuOpen(false);
-    }
-  }, [width, setIsMenuOpen]);
+  if (isMenuOpen && width && width > 768) {
+    setIsMenuOpen(false);
+  }
 
   /**
    * @description Al abrir el menú enfocar el botón de cerrar, para mejorar la accesibilidad

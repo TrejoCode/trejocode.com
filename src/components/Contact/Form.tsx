@@ -31,7 +31,7 @@ const Form = () => {
           name="email"
           minLength={4}
           maxLength={128}
-          placeholder="Escribe tu teléfono"
+          placeholder="Escribe tu correo electrónico"
           className="border-secondary-base/50 focus:ring-primary-base focus:border-primary-base hover:border-primary-base rounded border-2 px-4 py-2 text-base font-medium focus:ring-2 focus:outline-none"
         />
       </label>

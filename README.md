@@ -28,13 +28,15 @@ These instructions will provide you with a copy of the running project on your l
 
 ```bash
 cd trejocode.com
-npm install
-npm run dev
+corepack enable
+yarn install
+yarn dev
 ```
 
 ### 📐 Requisitos / Requirements
 
-- Node min: 20
+- Node min: 24 (Node 26 en producción)
+- Yarn 4 (vía Corepack, definido en `packageManager`)
 - Web Browser
 - Text Editor
 
@@ -45,15 +47,15 @@ NEXT_PUBLIC_EMAILJS_SERVICE_ID
 NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
 NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
 NEXT_PUBLIC_HCAPTCHA
-NEXT_PUBLIC_POSTHOG_KEY
+NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
 NEXT_PUBLIC_POSTHOG_HOST
 ```
 
 ### 🚀 Deploy
 
 ```bash
-npm run build
-npm run start
+yarn build
+yarn start
 ```
 
 ### 🤝 Colaboradores / Collaborators
