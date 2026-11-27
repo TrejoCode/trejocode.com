@@ -3,6 +3,9 @@ name: 🚀 Deploy Web
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 6 1 1 *'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -45,5 +48,3 @@ jobs:
           NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ${{ secrets.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY }}
           NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ secrets.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
           NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
-      - run: pm2 restart trejocode.com
-      - run: pm2 save
