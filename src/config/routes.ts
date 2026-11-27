@@ -33,13 +33,13 @@ const socialData: Array<TypeNavigationSocial> = [
   {
     id: 2,
     title: 'Facebook',
-    url: 'https://github.com/TrejoCode',
+    url: 'https://www.facebook.com/trejocode',
     icon: 'facebook',
   },
   {
     id: 3,
     title: 'Youtube',
-    url: 'https://instagram.com/TrejoCode',
+    url: 'https://www.youtube.com/trejocodes',
     icon: 'youtube',
   },
   {

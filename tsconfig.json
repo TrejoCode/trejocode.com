@@ -11,7 +11,6 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noUncheckedSideEffectImports": false,
     "jsx": "react-jsx",
     "incremental": true,
     "plugins": [
@@ -25,10 +24,7 @@
       "assets/*": ["./src/assets/*"],
       "components/*": ["./src/components/*"],
       "config/*": ["./src/config/*"],
-      "controllers/*": ["./src/controllers/*"],
-      "data/*": ["./src/data/*"],
-      "hooks/*": ["./src/hooks/*"],
-      "utils/*": ["./src/utils/*"]
+      "features/*": ["./src/features/*"]
     }
   },
   "include": [

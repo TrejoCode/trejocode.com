@@ -1,30 +1,14 @@
 import Script from 'next/script';
-import { Toaster } from 'sonner';
-import type { Metadata } from 'next';
+import { SITE_LANG } from 'config/site';
 import { fontConfig } from 'config/fonts';
-import Layout from 'components/Layout/Layout';
-import '@trejocode/uikit/styles';
+import Header from 'components/layout/Header';
+import Footer from 'components/layout/Footer';
+import SkipLink, { MAIN_ID } from 'components/layout/SkipLink';
+import { siteMetadata, siteViewport } from 'config/metadata';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: 'Trejocode - Desarrollo de aplicaciones Web y móviles',
-  description: 'Desarrollo y Diseño Web, Progressive Web Apps y Desarrollo de Software en Cancún | Trejocode',
-  authors: { name: 'Trejocode' },
-  keywords: 'Diseño Web, Desarrollo Web, Programación, Aplicaciones, Progressive Web Apps, Cancún',
-  openGraph: {
-    type: 'website',
-    images: { url: 'https://res.cloudinary.com/trejocode/image/upload/v1585867983/Trejocode/og_ccf7n6.jpg' },
-    description: 'Desarrollo y Diseño Web, Progressive Web Apps y Desarrollo de Software en Cancún | Trejocode',
-    title: 'Trejocode - Desarrollo de aplicaciones Web y móviles',
-    url: 'https://www.trejocode.com',
-  },
-  twitter: {
-    creator: '@trejocode',
-    images: 'https://res.cloudinary.com/trejocode/image/upload/v1585867983/Trejocode/og_ccf7n6.jpg',
-    description: 'Desarrollo y Diseño Web, Progressive Web Apps y Desarrollo de Software en Cancún | Trejocode',
-    title: 'Trejocode - Desarrollo de aplicaciones Web y móviles',
-  },
-};
+export const metadata = siteMetadata;
+export const viewport = siteViewport;
 
 export default function RootLayout({
   children,
@@ -32,12 +16,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body className={`${fontConfig.globalFont.variable}`}>
-        <Layout>{children}</Layout>
-        <Toaster position="top-right" />
+    <html lang={SITE_LANG} className={fontConfig.globalFont.variable}>
+      <body className="max-md:has-[#menu:target]:overflow-hidden">
+        <SkipLink />
+        <Header />
+        <main id={MAIN_ID} tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <Footer />
+        <Script data-account="cr2XyIS2q3" src="https://cdn.userway.org/widget.js" />
       </body>
-      <Script data-account="cr2XyIS2q3" src="https://cdn.userway.org/widget.js" />
     </html>
   );
 }

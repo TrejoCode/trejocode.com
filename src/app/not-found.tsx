@@ -1,16 +1,19 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Button } from '@trejocode/uikit';
+import { buttonVariants } from '@heroui/react';
+
+export const metadata: Metadata = {
+  title: 'Página no encontrada',
+};
 
 export default function NotFound() {
   return (
-    <div className="flex h-screen w-full flex-col items-center justify-center gap-8">
-      <h1 className="text-display-1 text-primary-base">404</h1>
-      <p className="text-secondary-base font-medium">Lo sentimos, la pagina que buscas no existe</p>
-      <Button size="large" color="primary">
-        <Link href="/">Regresar a Inicio</Link>
-      </Button>
+    <div className="container mx-auto flex min-h-[60vh] flex-col items-center justify-center gap-8 py-16 text-center">
+      <h1 className="text-display-1 font-bold text-accent">404</h1>
+      <p className="text-body-lg font-medium text-foreground">Lo sentimos, la página que buscas no existe</p>
+      <Link href="/" className={buttonVariants({ size: 'lg' })}>
+        Regresar a Inicio
+      </Link>
     </div>
   );
 }
